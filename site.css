@@ -163,7 +163,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -0.02em; margin-b
 .info dl { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .info dl > div { background: var(--surface); padding: 18px 20px 22px; }
 .info dt { font-weight: 700; color: var(--ink2); font-size: 0.95rem; margin-bottom: 6px; }
-.info dd { font-size: 1.05rem; }
+.info dd { font-size: 1.05rem; overflow-wrap: anywhere; }
 
 .pager { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); padding: var(--sec) var(--m) 0; }
 .pager a { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; transition: background-color 0.2s ease; }
@@ -181,6 +181,28 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -0.02em; margin-b
 .steps { counter-reset: s; margin-top: 8px; max-width: 40em; }
 .steps li { padding: 0 0 18px; }
 .plain li { padding: 6px 0; }
+
+/* downloads: one surface block per app */
+.dls { display: grid; gap: var(--gap); padding: clamp(40px, 5vw, 72px) var(--m) 0; }
+.dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px clamp(24px, 5vw, 80px); background: var(--surface); padding: clamp(20px, 3vw, 40px); scroll-margin-top: 16px; }
+.dl > div { min-width: 0; }
+.dl-head { display: flex; align-items: center; gap: 16px; }
+.dl-head .ico { width: 56px; height: 56px; }
+.dl h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.dl h2 a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.dl h2 a:hover { text-decoration: underline; }
+.dl p { margin-top: 14px; }
+.dl-meta { font-weight: 600; font-size: 0.95rem; color: var(--accent); }
+.dl-main { display: flex; flex-wrap: wrap; gap: 12px; }
+.dl-main .btn { flex-direction: column; line-height: 1.25; padding-block: 6px; }
+.dl-main .btn span { font-weight: 500; font-size: 0.85rem; }
+.dl-files { margin-top: 14px; }
+.dl-files a, .dl-links a { display: inline-block; padding: 10px 0; overflow-wrap: anywhere; }
+.dl-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.dl summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
+.dl details li { padding: 8px 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.dl code, .doc code { font: 0.85rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--tile); padding: 2px 6px; overflow-wrap: anywhere; }
+.dl code { display: block; margin-top: 4px; padding: 6px 8px; user-select: all; }
 
 /* footer: the name comes back at full width */
 .foot { margin-top: var(--sec); padding: 0 var(--m) 32px; background: var(--ink); color: var(--ground); }
@@ -209,7 +231,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -0.02em; margin-b
 }
 
 @media (max-width: 860px) {
-  .cols2, .gbody, .ghero { grid-template-columns: 1fr; }
+  .cols2, .gbody, .ghero, .dl { grid-template-columns: minmax(0, 1fr); }
   .foot-grid { grid-template-columns: 1fr; }
   .pager { grid-template-columns: 1fr; }
   .pager a, .pager a:last-of-type, .pager .all { text-align: left; }
